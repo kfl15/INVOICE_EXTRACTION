@@ -2,6 +2,10 @@
 
 Extract Japanese invoices, review a structured draft, and register a confirmed draft with the supplied mock accounting API. This is a prototype: **every invoice requires human review**, including handwriting and bank changes. API acceptance is not proof that extraction is correct.
 
+## Review screen
+
+![Invoice review screen showing invoice 08 and its extracted text](demo/review-screen.png)
+
 ## One-time setup
 
 - Linux, Python 3.12, Poppler (`sudo apt install poppler-utils`), and [Ollama](https://ollama.com/) running locally.
