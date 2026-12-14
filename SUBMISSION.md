@@ -2,7 +2,7 @@
 
 - Name: Kazi Fahim Lateef
 - Submission date (YYYY-MM-DD): 2026-12-14
-- Hours actually spent: [add your actual total, including work with AI]
+- Hours actually spent: approximately 7–8 hours
 - Repository / how to run it: https://github.com/kfl15/INVOICE_EXTRACTION — see README; after one-time setup, run `python3 start.py`.
 
 ## 1. Understanding the request
