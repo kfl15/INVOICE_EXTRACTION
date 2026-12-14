@@ -1,0 +1,36 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T1010001000101",
+  "invoice_number": "YM-2026-0122",
+  "issue_date": "2026-01-22",
+  "due_date": "2026-02-28",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "表面処理加工",
+      "quantity": 200,
+      "unit": "個",
+      "unit_price": 340,
+      "amount": 68000
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "特急対応費",
+      "quantity": 25000,
+      "unit": "式",
+      "unit_price": 25,
+      "amount": 25000
+    ,
+    "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 93000,
+  "tax_amount": 9300,
+  "total_amount": 102300,
+  "notes": [
+    "The invoice is for a total of 102,300 yen, with a tax of 9,300 yen, and the total amount is 102,300 yen.",
+    "The tax rate is 10% on the subtotal of 93,000 yen.",
+    "The payment is due on February 28, 2026, and the payment is made to the bank account of the supplier."
+  ]
+}

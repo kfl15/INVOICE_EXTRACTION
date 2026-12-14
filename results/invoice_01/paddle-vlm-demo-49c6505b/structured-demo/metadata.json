@@ -1,0 +1,9 @@
+{
+  "source_run": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_01/paddle-vlm-demo-49c6505b",
+  "source_invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_01.pdf",
+  "demo_only": true,
+  "status": "demo_draft",
+  "human_review_required": true,
+  "registered": false,
+  "note": "Prepared from the supplied PDF text layer; still requires explicit human confirmation."
+}

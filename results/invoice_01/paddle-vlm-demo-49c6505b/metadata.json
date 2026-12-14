@@ -1,0 +1,8 @@
+{
+  "invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_01.pdf",
+  "invoice_sha256": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+  "method": "demo-fixture",
+  "status": "success",
+  "demo_only": true,
+  "note": "Prepared from invoice 01 text for demonstration. No review or registration is implied."
+}

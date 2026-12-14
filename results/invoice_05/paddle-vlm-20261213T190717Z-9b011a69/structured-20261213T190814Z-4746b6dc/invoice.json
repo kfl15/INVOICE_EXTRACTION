@@ -1,0 +1,42 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T5050005000505",
+  "invoice_number": "MIT-2026-011",
+  "issue_date": "2026-01-20",
+  "due_date": "2026-02-28",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "基幹システム保守(1月分)",
+      "quantity": 6,
+      "unit": "時間",
+      "unit_price": 12000,
+      "amount": 280000,
+      "tax_rate_percent": 10
+    },
+    {
+      "description": "障害対応(時間外)",
+      "quantity": 6,
+      "unit": "時間",
+      "unit_price": 12000,
+      "amount": 72000,
+      "tax_rate_percent": 10
+    },
+    {
+      "description": "VPN回線利用料",
+      "quantity": 6,
+      "unit": "時間",
+      "unit_price": 45000,
+      "amount": 45000,
+      "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 397000,
+  "tax_amount": 39700,
+  "total_amount": 436700,
+  "notes": [
+    "The invoice is for a service request for IT support and data center maintenance.",
+    "The tax rate is 10% on the subtotal of 397,000 yen.",
+    "The total amount is 436,700 yen, which includes the tax."
+  ]
+}

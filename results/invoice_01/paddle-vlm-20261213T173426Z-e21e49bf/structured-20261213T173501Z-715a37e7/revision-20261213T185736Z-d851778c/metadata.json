@@ -1,0 +1,30 @@
+{
+  "saved_at_utc": "2026-12-13T18:57:36.911042+00:00",
+  "source_draft": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_01/paddle-vlm-20261213T173426Z-e21e49bf/structured-20261213T173501Z-715a37e7",
+  "previous_revision": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_01/paddle-vlm-20261213T173426Z-e21e49bf/structured-20261213T173501Z-715a37e7",
+  "source_invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_01.pdf",
+  "human_review_required": true,
+  "registered": false,
+  "issues": [
+    {
+      "code": "SUPPLIER_CONFLICT",
+      "severity": "error",
+      "message": "Supplier name conflicts with registration number; master lists 株式会社山田製作所 (P-1001). Review original before selecting a partner."
+    },
+    {
+      "code": "LINE_MULTIPLICATION",
+      "severity": "error",
+      "message": "Line 3: quantity × unit price does not equal amount"
+    },
+    {
+      "code": "SOURCE_VALUES_REVIEW",
+      "severity": "review",
+      "message": "Check line quantities and unit prices against the original; a correct calculation cannot prove the values were printed."
+    },
+    {
+      "code": "HUMAN_REVIEW_REQUIRED",
+      "severity": "review",
+      "message": "Compare draft to original invoice, including any handwritten changes. Bank details cannot be registered via this API."
+    }
+  ]
+}

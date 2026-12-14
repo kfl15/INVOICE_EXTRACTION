@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="620" viewBox="0 0 1160 620">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4b6077"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#8da2b6" flood-opacity=".22"/></filter></defs>
+<rect x="10" y="10" width="1140" height="600" rx="14" fill="#f7f9fc" stroke="#cedaea" stroke-width="1.5"/>
+<text x="320" y="60" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#344b63">INVOICE PROCESSING AND REVIEW</text>
+<path d="M 160.0 120 L 160.0 150" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 280 202.5 L 315 202.5" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 560 202.5 L 595 202.5" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 840 202.5 L 875 202.5" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 1000.0 250 L 1000.0 310" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 880 362.5 L 845 362.5" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 600 362.5 L 565 362.5" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 320 362.5 L 285 362.5" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 160.0 410 L 160.0 470" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 1000.0 475 L 1000.0 415" fill="none" stroke="#4b6077" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="25" width="240" height="95" rx="9" fill="#effaf2" stroke="#70b78c" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="160.0" y="53" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Start</text>
+<text x="160.0" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Select or upload an invoice</text>
+<rect x="40" y="155" width="240" height="95" rx="9" fill="#eef5ff" stroke="#7aa8ed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="160.0" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Invoice</text>
+<text x="160.0" y="208" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">PDF or image</text>
+<rect x="320" y="155" width="240" height="95" rx="9" fill="#eef5ff" stroke="#7aa8ed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="440.0" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Extract text</text>
+<text x="440.0" y="208" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Embedded PDF text, or</text>
+<text x="440.0" y="227" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">PaddleOCR for scans</text>
+<rect x="600" y="155" width="240" height="95" rx="9" fill="#eaf9f7" stroke="#4fb5b5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="720.0" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Vision transcription</text>
+<text x="720.0" y="208" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Page image + extracted text</text>
+<text x="720.0" y="227" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Qwen3-VL through Ollama</text>
+<rect x="880" y="155" width="240" height="95" rx="9" fill="#eef5ff" stroke="#7aa8ed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1000.0" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Structured draft</text>
+<text x="1000.0" y="208" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Images + both text outputs</text>
+<text x="1000.0" y="227" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Qwen3-VL creates JSON</text>
+<rect x="880" y="315" width="240" height="95" rx="9" fill="#eef5ff" stroke="#7aa8ed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1000.0" y="343" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Automatic checks</text>
+<text x="1000.0" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Supplier, dates, line items</text>
+<text x="1000.0" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">tax and totals</text>
+<rect x="600" y="315" width="240" height="95" rx="9" fill="#effaf2" stroke="#70b78c" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="720.0" y="343" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Human review</text>
+<text x="720.0" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Original invoice + findings</text>
+<text x="720.0" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Review and edit the draft</text>
+<rect x="320" y="315" width="240" height="95" rx="9" fill="#eef5ff" stroke="#7aa8ed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="440.0" y="343" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Register invoice</text>
+<text x="440.0" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Confirmed draft; checks pass</text>
+<text x="440.0" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Map codes and check duplicates</text>
+<rect x="40" y="315" width="240" height="95" rx="9" fill="#effaf2" stroke="#70b78c" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="160.0" y="343" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Result</text>
+<text x="160.0" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Show API response</text>
+<text x="160.0" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Save registration receipt</text>
+<rect x="40" y="475" width="240" height="95" rx="9" fill="#effaf2" stroke="#70b78c" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="160.0" y="503" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">End</text>
+<text x="160.0" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b"></text>
+<rect x="880" y="475" width="240" height="95" rx="9" fill="#eaf9f7" stroke="#4fb5b5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1000.0" y="503" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#193047">Accounting master</text>
+<text x="1000.0" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Supplier list and tax codes</text>
+<text x="1000.0" y="547" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" fill="#40556b">Used in checks and registration</text>
+</svg>

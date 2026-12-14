@@ -1,0 +1,15 @@
+{
+  "source_run": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_07/paddle-vlm-20261213T191045Z-97bc93a2",
+  "source_invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_07.jpg",
+  "model": "dhiltgen/qwen3-vl:2b-instruct-q4_K_M-ggml",
+  "context": 8192,
+  "status": "draft_created",
+  "human_review_required": true,
+  "review_reason": "All invoices require review; handwritten changes require human intervention.",
+  "usage": {
+    "done_reason": "stop",
+    "prompt_eval_count": 1888,
+    "eval_count": 410,
+    "total_duration": 29801238056
+  }
+}

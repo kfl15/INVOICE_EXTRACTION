@@ -1,0 +1,32 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T3030003000303",
+  "invoice_number": "TF-2026-0125",
+  "issue_date": "2026-01-25",
+  "due_date": "2026-02-25",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "冷凍食材セット",
+      "quantity": 12,
+      "unit": "箱",
+      "unit_price": 8600,
+      "amount": 103200,
+      "tax_rate_percent": 8
+    },
+    {
+      "description": "保冷配送料",
+      "quantity": 1,
+      "unit": "式",
+      "unit_price": 6800,
+      "amount": 6800,
+      "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 110000,
+  "tax_amount": 110000,
+  "total_amount": 118936,
+  "notes": [
+    "に変更"
+  ]
+}

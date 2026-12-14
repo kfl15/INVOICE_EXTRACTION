@@ -1,0 +1,14 @@
+{
+  "invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_10.jpg",
+  "invoice_sha256": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+  "method": "page-text-vlm",
+  "model": "dhiltgen/qwen3-vl:2b-instruct-q4_K_M-ggml",
+  "status": "success",
+  "pages": [
+    {
+      "page": 1,
+      "text_method": "paddleocr"
+    }
+  ],
+  "note": "Unverified draft. All invoices require human review."
+}

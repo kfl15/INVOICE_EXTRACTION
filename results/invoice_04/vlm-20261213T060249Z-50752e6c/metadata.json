@@ -1,0 +1,23 @@
+{
+  "invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_04.jpg",
+  "invoice_sha256": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+  "method": "vlm",
+  "model": "qwen3-vl:2b",
+  "started_at_utc": "2026-12-13T06:02:49.325533+00:00",
+  "status": "failed",
+  "steps": [
+    {
+      "name": "vlm",
+      "command": [
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/.venv/bin/python",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/read_scan.py",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_04.jpg",
+        "--model",
+        "qwen3-vl:2b"
+      ],
+      "exit_code": 1,
+      "seconds": 36.99
+    }
+  ],
+  "note": "Raw extraction only; not verified or registered."
+}

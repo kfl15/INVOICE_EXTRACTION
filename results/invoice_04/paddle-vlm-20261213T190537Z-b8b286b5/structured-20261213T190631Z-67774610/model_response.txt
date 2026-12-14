@@ -1,0 +1,35 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T2020002000202",
+  "invoice_number": "SATO-260118",
+  "issue_date": "2026-01-18",
+  "due_date": "2026-03-31",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "事務用品セット",
+      "quantity": 15,
+      "unit": "セット",
+      "unit_price": 4800,
+      "amount": 72000
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "コピーや用紙A4",
+      "quantity": 60,
+      "unit": "箱",
+      "unit_price": 2450,
+      "amount": 147000
+    ,
+    "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 219000,
+  "tax_amount": 21900,
+  "total_amount": 240900,
+  "notes": [
+    "The invoice is for a total of ¥240,900, with a 10% tax rate applied to the subtotal of ¥219,000.",
+    "The payment is due on March 31, 2026, and the payment is made to a fictitious bank account for '丸の内支店' with the account number 1234567."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_12.jpg",
+  "invoice_sha256": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+  "method": "paddle-vlm",
+  "model": "qwen3-vl:2b",
+  "started_at_utc": "2026-12-13T06:08:06.068735+00:00",
+  "status": "failed",
+  "steps": [
+    {
+      "name": "paddle",
+      "command": [
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/.venv/bin/python",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/read_scan_paddle.py",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_12.jpg"
+      ],
+      "exit_code": 0,
+      "seconds": 14.9
+    },
+    {
+      "name": "vlm",
+      "command": [
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/.venv/bin/python",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/read_scan.py",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_12.jpg",
+        "--model",
+        "qwen3-vl:2b",
+        "--ocr-text",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_12/paddle-vlm-20261213T060806Z-a47beb21/paddle.txt"
+      ],
+      "exit_code": 1,
+      "seconds": 61.32
+    }
+  ],
+  "note": "Raw extraction only; not verified or registered.",
+  "script_sha256": {
+    "extract_pdf.py": "28a61aebe2531a02d99ddfca47a09cce57c3aca71e974136d43beda257f9f465",
+    "read_scan_paddle.py": "40e2ec52e1874a8e543748404865056cfb3eb3d169681a71547a35d5e484d95e",
+    "read_scan.py": "5ca2034f6d2e74dfae5cbe97db0229325d722a09aec013468bbd9bbeab84f354"
+  }
+}

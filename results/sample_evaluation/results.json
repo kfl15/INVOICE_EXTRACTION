@@ -1,0 +1,256 @@
+{
+  "updated_at_utc": "2026-12-14T07:48:41.659970+00:00",
+  "note": "Automatic checks only; all invoices require human review. No invoice was registered.",
+  "automatic_error_counts_by_invoice": {
+    "LINE_MULTIPLICATION": 8,
+    "SUPPLIER_CONFLICT": 10,
+    "CURRENCY": 1,
+    "TOTAL_MISMATCH": 3,
+    "TAX_MISMATCH": 5,
+    "SUBTOTAL_MISMATCH": 3,
+    "SUPPLIER_REGISTRATION_UNMATCHED": 2,
+    "POSSIBLE_NEGATIVE": 1
+  },
+  "possible_duplicates_based_on_extracted_fields": [
+    {
+      "supplier_registration_number": "T1010001000101",
+      "invoice_number": "YM-2026-0107",
+      "files": [
+        "invoice_01.pdf",
+        "invoice_07.jpg"
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "invoice": "invoice_01.pdf",
+      "human_review_required": true,
+      "source": "saved_run",
+      "status": "draft_created",
+      "draft_id": "invoice_01/paddle-vlm-20261213T174304Z-ce837271/structured-20261213T174338Z-74a70d11",
+      "invoice_number": "YM-2026-0107",
+      "supplier_registration_number": "T1010001000101",
+      "line_count": 3,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "LINE_MULTIPLICATION"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_02.pdf",
+      "human_review_required": true,
+      "source": "saved_run",
+      "status": "draft_created",
+      "draft_id": "invoice_02/paddle-vlm-20261213T174637Z-ccce1428/structured-20261213T174748Z-a1f2cafd",
+      "invoice_number": "OSK-26-0112",
+      "supplier_registration_number": "T4040004000404",
+      "line_count": 26,
+      "error_codes": [
+        "CURRENCY",
+        "SUPPLIER_CONFLICT"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_03.pdf",
+      "human_review_required": true,
+      "source": "new_run",
+      "status": "draft_created",
+      "draft_id": "invoice_03/paddle-vlm-20261213T190421Z-9daadb48/structured-20261213T190456Z-443f1a52",
+      "invoice_number": "TF-2026-0115",
+      "supplier_registration_number": "T3030003000303",
+      "line_count": 4,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "LINE_MULTIPLICATION",
+        "TAX_MISMATCH",
+        "TOTAL_MISMATCH"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_04.jpg",
+      "human_review_required": true,
+      "source": "new_run",
+      "status": "draft_created",
+      "draft_id": "invoice_04/paddle-vlm-20261213T190537Z-b8b286b5/structured-20261213T190631Z-67774610",
+      "invoice_number": "SATO-260118",
+      "supplier_registration_number": "T2020002000202",
+      "line_count": 2,
+      "error_codes": [
+        "SUPPLIER_CONFLICT"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_05.jpg",
+      "human_review_required": true,
+      "source": "new_run",
+      "status": "draft_created",
+      "draft_id": "invoice_05/paddle-vlm-20261213T190717Z-9b011a69/structured-20261213T190814Z-4746b6dc",
+      "invoice_number": "MIT-2026-011",
+      "supplier_registration_number": "T5050005000505",
+      "line_count": 3,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "LINE_MULTIPLICATION",
+        "LINE_MULTIPLICATION"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_06.jpg",
+      "human_review_required": true,
+      "source": "new_run",
+      "status": "draft_created",
+      "draft_id": "invoice_06/paddle-vlm-20261213T190901Z-08ab0750/structured-20261213T190958Z-c0f9845a",
+      "invoice_number": "YM-2026-0122",
+      "supplier_registration_number": "T1010001000101",
+      "line_count": 2,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "LINE_MULTIPLICATION"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_07.jpg",
+      "human_review_required": true,
+      "source": "new_run",
+      "status": "draft_created",
+      "draft_id": "invoice_07/paddle-vlm-20261213T191045Z-97bc93a2/structured-20261213T191124Z-3e43514e",
+      "invoice_number": "YM-2026-0107",
+      "supplier_registration_number": "T1010001000101",
+      "line_count": 3,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "LINE_MULTIPLICATION"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_08.jpg",
+      "human_review_required": true,
+      "source": "saved_run",
+      "status": "draft_created",
+      "draft_id": "invoice_08/paddle-vlm-20261213T172945Z-db4c6cd8/structured-20261213T173102Z-b0463468",
+      "invoice_number": "TF-2026-0125",
+      "supplier_registration_number": "T3030003000303",
+      "line_count": 2,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "TAX_MISMATCH",
+        "TOTAL_MISMATCH"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_09.pdf",
+      "human_review_required": true,
+      "source": "saved_run",
+      "status": "draft_created",
+      "draft_id": "invoice_09/paddle-vlm-20261213T173551Z-632fa2d1/structured-20261213T173638Z-6a05f4a8",
+      "invoice_number": "OSK-26-0128",
+      "supplier_registration_number": "T4040004000404",
+      "line_count": 2,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "TOTAL_MISMATCH"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_10.jpg",
+      "human_review_required": true,
+      "source": "new_run",
+      "status": "draft_created",
+      "draft_id": "invoice_10/paddle-vlm-20261213T191158Z-6689360a/structured-20261213T191255Z-b7c91571",
+      "invoice_number": "SSL-2026-0203",
+      "supplier_registration_number": "T9090009000909",
+      "line_count": 2,
+      "error_codes": [
+        "SUPPLIER_REGISTRATION_UNMATCHED",
+        "LINE_MULTIPLICATION",
+        "SUBTOTAL_MISMATCH",
+        "TAX_MISMATCH"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_11.jpg",
+      "human_review_required": true,
+      "source": "new_run",
+      "status": "draft_created",
+      "draft_id": "invoice_11/paddle-vlm-20261213T191342Z-ee4c1276/structured-20261213T191439Z-0fc4ea38",
+      "invoice_number": "SATO-260205",
+      "supplier_registration_number": "SATO-260205",
+      "line_count": 5,
+      "error_codes": [
+        "SUPPLIER_REGISTRATION_UNMATCHED",
+        "LINE_MULTIPLICATION",
+        "LINE_MULTIPLICATION",
+        "LINE_MULTIPLICATION",
+        "LINE_MULTIPLICATION",
+        "SUBTOTAL_MISMATCH",
+        "TAX_MISMATCH"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "invoice": "invoice_12.jpg",
+      "human_review_required": true,
+      "source": "saved_run",
+      "status": "draft_created",
+      "draft_id": "invoice_12/paddle-vlm-20261213T063506Z-2aba2028/structured-20261213T094603Z-e6925a57",
+      "invoice_number": "MIT-2026-014",
+      "supplier_registration_number": "T5050005000505",
+      "line_count": 3,
+      "error_codes": [
+        "SUPPLIER_CONFLICT",
+        "LINE_MULTIPLICATION",
+        "LINE_MULTIPLICATION",
+        "POSSIBLE_NEGATIVE",
+        "SUBTOTAL_MISMATCH",
+        "TAX_MISMATCH"
+      ],
+      "review_codes": [
+        "SOURCE_VALUES_REVIEW",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    }
+  ]
+}

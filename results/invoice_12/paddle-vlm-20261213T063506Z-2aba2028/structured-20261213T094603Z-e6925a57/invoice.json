@@ -1,0 +1,40 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T5050005000505",
+  "invoice_number": "MIT-2026-014",
+  "issue_date": "2026-02-10",
+  "due_date": "2026-03-31",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "業務システム改修",
+      "quantity": 5,
+      "unit": "式",
+      "unit_price": 450000,
+      "amount": 450000,
+      "tax_rate_percent": 10
+    },
+    {
+      "description": "追加ライセンス",
+      "quantity": 5,
+      "unit": "本",
+      "unit_price": 24000,
+      "amount": 120000,
+      "tax_rate_percent": 10
+    },
+    {
+      "description": "値引き",
+      "quantity": 5,
+      "unit": "式",
+      "unit_price": 30000,
+      "amount": 30000,
+      "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 540000,
+  "tax_amount": 54000,
+  "total_amount": 594000,
+  "notes": [
+    "△30,000 表示は値引きのため、合計金額を下げる意味で記載"
+  ]
+}

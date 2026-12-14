@@ -1,0 +1,36 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T4040004000404",
+  "invoice_number": "OSK-26-0128",
+  "issue_date": "2026-01-28",
+  "due_date": "2026-02-20",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "シャフト加工",
+      "quantity": 37,
+      "unit": "個",
+      "unit_price": 2733,
+      "amount": 101121
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "熱処理",
+      "quantity": 37,
+      "unit": "個",
+      "unit_price": 891,
+      "amount": 32967
+    ,
+    "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 134088,
+  "tax_amount": 13408,
+  "total_amount": 147497,
+  "notes": [
+    "The tax amount is 10% of the subtotal.",
+    "The total amount includes tax.",
+    "The invoice is for a payment of 147,497 yen."
+  ]
+}

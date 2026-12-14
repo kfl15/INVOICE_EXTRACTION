@@ -1,0 +1,2 @@
+Ollama usage: {"done_reason": "length", "prompt_eval_count": 2365, "eval_count": 4096, "total_duration": 145148045065}
+The model returned no transcription (reason: length).

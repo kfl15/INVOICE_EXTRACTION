@@ -1,0 +1,36 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T9090009000909",
+  "invoice_number": "SSL-2026-0203",
+  "issue_date": "2026-02-03",
+  "due_date": "2026-03-31",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "倉庫保管料（1月分）",
+      "quantity": 340,
+      "unit": "件",
+      "unit_price": 220,
+      "amount": 74800
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "入出庫作業",
+      "quantity": 120000,
+      "unit": "件",
+      "unit_price": 220,
+      "amount": 74800
+    ,
+    "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 194800,
+  "tax_amount": 19480,
+  "total_amount": 214280,
+  "notes": [
+    "The invoice is for a total of 214,280 yen, with a 10% tax rate applied to the subtotal of 194,800 yen.",
+    "The supplier is a fictional company, as indicated by the '架空銀行' (fictional bank) in the payment details.",
+    "The invoice is for the month of February 2026, with the due date set for March 31, 2026."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_02.pdf",
+  "invoice_sha256": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+  "method": "pdf",
+  "model": null,
+  "started_at_utc": "2026-12-13T06:01:28.315694+00:00",
+  "status": "success",
+  "steps": [
+    {
+      "name": "pdf",
+      "command": [
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/.venv/bin/python",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/extract_pdf.py",
+        "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_02.pdf"
+      ],
+      "exit_code": 0,
+      "seconds": 0.05
+    }
+  ],
+  "note": "Raw extraction only; not verified or registered."
+}

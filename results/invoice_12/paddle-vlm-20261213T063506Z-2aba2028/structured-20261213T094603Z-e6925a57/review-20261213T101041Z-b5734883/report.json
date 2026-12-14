@@ -1,0 +1,58 @@
+{
+  "draft": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_12/paddle-vlm-20261213T063506Z-2aba2028/structured-20261213T094603Z-e6925a57/invoice.json",
+  "source_invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_12.jpg",
+  "review_required": true,
+  "api_registered": false,
+  "issues": [
+    {
+      "code": "SUPPLIER_CONFLICT",
+      "severity": "error",
+      "message": "Supplier name conflicts with registration number; master lists みらいITソリューションズ株式会社 (P-1005). Review original before selecting a partner."
+    },
+    {
+      "code": "LINE_MULTIPLICATION",
+      "severity": "error",
+      "message": "Line 1: quantity × unit price does not equal amount"
+    },
+    {
+      "code": "SOURCE_VALUES_REVIEW",
+      "severity": "review",
+      "message": "Line 1: verify quantity and unit price against the original; calculations cannot prove they were printed"
+    },
+    {
+      "code": "SOURCE_VALUES_REVIEW",
+      "severity": "review",
+      "message": "Line 2: verify quantity and unit price against the original; calculations cannot prove they were printed"
+    },
+    {
+      "code": "LINE_MULTIPLICATION",
+      "severity": "error",
+      "message": "Line 3: quantity × unit price does not equal amount"
+    },
+    {
+      "code": "SOURCE_VALUES_REVIEW",
+      "severity": "review",
+      "message": "Line 3: verify quantity and unit price against the original; calculations cannot prove they were printed"
+    },
+    {
+      "code": "POSSIBLE_NEGATIVE",
+      "severity": "error",
+      "message": "Line 3: OCR contains a triangle before 30000; check whether it is a negative discount"
+    },
+    {
+      "code": "SUBTOTAL_MISMATCH",
+      "severity": "error",
+      "message": "Line amounts sum to 600,000; draft subtotal is 540,000"
+    },
+    {
+      "code": "TAX_MISMATCH",
+      "severity": "error",
+      "message": "API-style tax is 60,000; draft tax is 54,000"
+    },
+    {
+      "code": "HUMAN_REVIEW_REQUIRED",
+      "severity": "review",
+      "message": "Compare draft to original invoice, including any handwritten changes. Bank details cannot be registered via this API."
+    }
+  ]
+}

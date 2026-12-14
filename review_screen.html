@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice review</title>
+<style>
+:root {font: 15px/1.45 system-ui,sans-serif; color:#223044; background:#f3f5f8}
+* {box-sizing:border-box} [hidden] {display:none!important} body {margin:0} header {background:#12283f;color:white;padding:18px 24px}
+header h1 {margin:0;font-size:22px} header p {margin:4px 0 0;color:#c8d7e7}
+main {max-width:1700px;margin:auto;padding:20px 24px} .bar {display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+label {display:block;font-weight:600;font-size:13px} select,input,textarea,button {font:inherit}
+select,input,textarea {width:100%;border:1px solid #b9c5d2;border-radius:6px;padding:8px;background:white;color:#1b2734}
+select {min-width:300px} button {border:0;border-radius:6px;background:#176b68;color:white;padding:10px 16px;cursor:pointer;font-weight:600}
+button:hover {background:#105653} button:disabled {opacity:.5;cursor:default}
+.notice {background:#fff7e3;border:1px solid #e7cf88;color:#5c4311;padding:10px 14px;border-radius:6px;margin-bottom:16px}
+.process {display:flex;gap:12px;align-items:end;flex-wrap:wrap}.process label {flex:1;min-width:240px}.process button {white-space:nowrap}.progress {color:#315e50;margin-top:8px;overflow-wrap:anywhere}
+.columns {display:grid;grid-template-columns:minmax(360px,1fr) minmax(420px,1fr);gap:16px;align-items:start}
+.card {background:white;border:1px solid #dce3e9;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 2px 5px #15283d0a}
+h2 {font-size:17px;margin:0 0 12px} h3 {font-size:15px;margin:18px 0 8px}
+.image-box {overflow:auto;max-height:80vh;background:#e9edf0;text-align:center} .image-box img {width:100%;max-width:900px;display:block;margin:auto}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .scroll {overflow:auto} table {border-collapse:collapse;width:100%;min-width:750px}
+th {text-align:left;font-size:12px;padding:6px;color:#506174} td {padding:4px} td input {min-width:85px} td:first-child input {min-width:180px}
+.issues {padding-left:20px;margin:0} .issues li {margin:8px 0} .error {color:#9a3412} .review {color:#805c16}
+.diff-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}.diff-grid pre{margin:0;max-height:220px}.diff-block{border-top:1px solid #dce3e9;padding:10px 0}.diff-label{font-size:12px;font-weight:700;color:#506174}
+.queue-item {border-top:1px solid #dce3e9;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}.queue-item p {margin:4px 0;overflow-wrap:anywhere}.queue-item button {white-space:nowrap}.queue-reason summary {font-size:12px;color:#647589;font-weight:500}.queue-reason pre {max-height:120px}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;padding:12px;max-height:300px;overflow:auto;font:13px/1.45 ui-monospace,monospace}
+details {margin-top:10px} summary {cursor:pointer;font-weight:600} #status {color:#315e50;font-weight:600} .muted {color:#647589;font-size:13px}
+@media(max-width:900px){.columns{grid-template-columns:1fr} main{padding:14px}.image-box{max-height:60vh}}
+</style>
+</head>
+<body>
+<header><h1>Invoice review</h1><p>Compare the draft with the original and save your corrections.</p></header>
+<main>
+<div class="notice"><strong>Human review required.</strong> Check handwriting and bank-detail changes in the original. Saving creates a local draft. Registration is a separate action; bank details are not sent to the accounting API.</div>
+<section class="card"><h2>Open an invoice</h2><div class="process"><label>Sample invoice<select id="sample"><option value="">Choose a sample invoice</option></select></label><label>Or choose a PDF, JPG or PNG<input type="file" id="upload" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label><button id="process" type="button">Process invoice</button></div><div id="progress" class="progress" role="status"></div><p class="muted">Processing runs locally. Large or multi-page documents can take time. All results need review.</p></section>
+<details id="manual-queue" class="card"><summary>Manual attention <span id="failed-count" class="muted"></span></summary><p class="muted">Invoices whose latest processing attempt failed. Open the original and enter what you can.</p><div id="failed-queue">Loading…</div></details>
+<div class="bar"><label>Saved draft<select id="selector"><option>Loading…</option></select></label></div>
+<div class="columns">
+  <div><section class="card"><h2>Original invoice <span id="source" class="muted"></span></h2><div class="image-box"><img id="image" alt="Original invoice"><iframe id="pdf" title="Original PDF invoice" hidden style="width:100%;height:75vh;border:0"></iframe></div></section>
+  <section class="card"><h2>Extracted text</h2><details><summary>PDF text / PaddleOCR</summary><pre id="ocr"></pre></details><details><summary>Vision model</summary><pre id="vlm"></pre></details></section></div>
+  <div><div id="failure-notice" class="notice" hidden></div><div id="demo-notice" class="notice" hidden>Demonstration draft prepared from the supplied PDF. Confirming it simulates a reviewer for the mock system; it is not an actual accounting approval.</div><section class="card"><h2>Extracted text and vision differences</h2><p class="muted">Automatically compared line by line. Different reading order can create extra differences; neither side is guaranteed correct. The vision model received the extracted text, so these are not independent readings. Check the original invoice.</p><div id="differences"></div></section>
+  <section class="card"><h2>Checks and review notes</h2><p class="muted">Generated automatically from the draft and accounting API. Checks highlight possible problems; they do not prove accuracy. If the accounting API is offline, master checks are unavailable.</p><ul id="issues" class="issues"></ul></section>
+  <section class="card"><h2>Edit extracted fields</h2><p class="muted">Leave uncertain values blank. Amounts are in yen; use a minus sign for discounts.</p><div id="fields" class="grid"></div>
+  <h3>Line items</h3><div class="scroll"><table><thead><tr id="line-head"></tr></thead><tbody id="lines"></tbody></table></div><button id="add-line" type="button">Add line</button>
+  <h3>Model notes</h3><textarea id="notes" rows="3" placeholder="One note per line"></textarea><div class="bar" style="margin:16px 0 0"><button id="save" disabled>Save corrected draft</button><span id="status" role="status"></span></div>
+  <h3>Review and register</h3><p class="muted">Save changes first. Registration sends this saved draft to the mock accounting system; its checks do not replace review.</p><label style="display:flex;align-items:flex-start;gap:8px"><input id="confirmed" type="checkbox" style="width:auto;margin-top:4px"><span id="confirmation-label">I reviewed the original invoice, including any handwriting and bank-detail changes, and checked the saved fields.</span></label><div class="bar" style="margin:12px 0 0"><button id="register" disabled>Confirm review and register</button><span id="registration-status" role="status"></span></div></section></div>
+</div>
+</main>
+<script>
+const headerFields = [["supplier_name","Supplier name"],["supplier_registration_number","Supplier registration number"],["invoice_number","Invoice number"],["issue_date","Issue date (YYYY-MM-DD)"],["due_date","Due date (YYYY-MM-DD)"],["currency","Currency"],["subtotal","Subtotal"],["tax_amount","Tax amount"],["total_amount","Total amount"]];
+const lineFields = [["description","Description"],["quantity","Quantity"],["unit","Unit"],["unit_price","Unit price"],["amount","Amount"],["tax_rate_percent","Tax rate (%)"]];
+const numberFields = new Set(["subtotal","tax_amount","total_amount","quantity","unit_price","amount","tax_rate_percent"]);
+const $ = id => document.getElementById(id);
+let current = null, draftHash = null, dirty = false, demoMode = false;
+// Ask the backend for JSON and show an error if the request fails.
+async function fetchJson(url, options) { const r = await fetch(url,options); const data=await r.json(); if(!r.ok) throw new Error((data.code ? data.code+': ' : '')+(data.error || 'Request failed')); return data; }
+// Enable registration only when the saved draft is confirmed.
+function updateRegister(){ $('register').disabled=!current||!draftHash||dirty||!$('confirmed').checked; }
+// Mark the form as changed and require it to be saved again.
+function markDirty(){dirty=true;$('confirmed').checked=false;$('registration-status').textContent='Save changes before registering.';updateRegister();}
+// Create an input for one invoice field.
+function inputFor(value, key) { const el=document.createElement('input'); el.value=value ?? ''; el.dataset.key=key; if(numberFields.has(key)) {el.type='number'; el.step='any';} return el; }
+// Show automatic checks and review reminders.
+function displayIssues(issues) { const list=$('issues'); list.replaceChildren(); if (!issues.length) {const el=document.createElement('li'); el.textContent='No automatic issues found; human review is still required.'; list.append(el);} for(const issue of issues) { const li=document.createElement('li'); li.className=issue.severity; const strong=document.createElement('strong'); strong.textContent=issue.code+': '; li.append(strong,document.createTextNode(issue.message)); list.append(li); } }
+// Show text differences between extraction and vision output.
+function displayDifferences(differences){const container=$('differences');container.replaceChildren();if(differences===null){container.textContent='Comparison unavailable: one or both extractions did not complete.';return;}if(!differences.length){container.textContent='No line differences found.';return;}for(const item of differences){const block=document.createElement('div');block.className='diff-block';const grid=document.createElement('div');grid.className='diff-grid';for(const [label,lines] of [['PDF text / PaddleOCR',item.ocr],['Vision model',item.vlm]]){const side=document.createElement('div'), title=document.createElement('div'), pre=document.createElement('pre');title.className='diff-label';title.textContent=label;pre.textContent=lines.length?lines.join('\n'):'—';side.append(title,pre);grid.append(side);}block.append(grid);container.append(block);}}
+// Add an editable invoice line to the table.
+function addLine(line={}){const tr=document.createElement('tr');for(const [key] of lineFields){const td=document.createElement('td');td.append(inputFor(line[key],key));tr.append(td);}const td=document.createElement('td'), remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.onclick=()=>{tr.remove();markDirty();};td.append(remove);tr.append(td);$('lines').append(tr);}
+// Fill the form with the selected invoice draft.
+function displayInvoice(invoice) { const fields=$('fields');fields.replaceChildren(); for(const [key,label] of headerFields){ const wrapper=document.createElement('label'); wrapper.textContent=label; wrapper.append(inputFor(invoice[key],key)); fields.append(wrapper); } const head=$('line-head');head.replaceChildren(); for(const [,label] of lineFields){const th=document.createElement('th');th.textContent=label;head.append(th);}head.append(document.createElement('th')); $('lines').replaceChildren();for(const line of invoice.lines)addLine(line);$('notes').value=(invoice.notes||[]).join('\n'); }
+// Read an input and convert numeric fields to numbers.
+function valueOf(el) { const value=el.value.trim(); if(value==='') return null; if(numberFields.has(el.dataset.key)){const n=Number(value);if(!Number.isFinite(n)) throw new Error('Please enter valid numeric values.');return n;} return value; }
+// Collect the current form values into an invoice object.
+function readInvoice() { const invoice={}; for(const input of $('fields').querySelectorAll('input')) invoice[input.dataset.key]=valueOf(input); invoice.lines=[...$('lines').querySelectorAll('tr')].map(row=>Object.fromEntries([...row.querySelectorAll('input')].map(input=>[input.dataset.key,valueOf(input)]))); invoice.notes=$('notes').value.split('\n').map(x=>x.trim()).filter(Boolean); return invoice; }
+// Load the selected draft, source invoice, and findings.
+async function loadDraft(){ current=$('selector').value;draftHash=null;dirty=false;$('confirmed').checked=false;updateRegister();$('registration-status').textContent='';$('save').disabled=true;$('status').textContent='Loading…';try{ const result=await fetchJson('/api/draft?id='+encodeURIComponent(current));draftHash=result.draft_sha256;demoMode=result.demo_only;$('demo-notice').hidden=!demoMode;$('confirmation-label').textContent=demoMode?'I am simulating human review for this demonstration in the mock system.':'I reviewed the original invoice, including any handwriting and bank-detail changes, and checked the saved fields.';displayInvoice(result.invoice);displayIssues(result.issues);displayDifferences(result.extraction_differences);$('ocr').textContent=result.ocr || 'Not available';$('vlm').textContent=result.vlm || 'Not available';$('failure-notice').hidden=!result.source_failure;$('failure-notice').textContent=result.source_failure?'Processing failed; enter and check the invoice manually. '+result.source_failure:'';$('source').textContent='— '+result.source_name;const pdf=result.source_name.toLowerCase().endsWith('.pdf'), src='/api/image?id='+encodeURIComponent(current);$('image').hidden=pdf;$('pdf').hidden=!pdf;if(pdf){$('pdf').src=src;$('image').removeAttribute('src');}else{$('image').src=src;$('pdf').removeAttribute('src');}$('save').disabled=false;$('status').textContent='';updateRegister(); }catch(e){$('status').textContent=e.message;} }
+// Refresh the saved-draft list and open the selected draft.
+async function refreshDrafts(selected){const data=await fetchJson('/api/drafts');$('selector').replaceChildren();for(const item of data.drafts){const option=document.createElement('option');option.value=item.id;option.textContent=item.label;$('selector').append(option);}if(selected)$('selector').value=selected;if($('selector').value)await loadDraft();else $('status').textContent='No structured drafts found.';}
+// Show invoices whose processing needs manual attention.
+async function refreshFailed(){const data=await fetchJson('/api/failed'), queue=$('failed-queue');queue.replaceChildren();$('failed-count').textContent=`(${data.invoices.length})`;if(!data.invoices.length){queue.textContent='No invoices need manual attention.';return;}for(const item of data.invoices){const block=document.createElement('div'), content=document.createElement('div'), title=document.createElement('strong'), detail=document.createElement('details'), summary=document.createElement('summary'), reason=document.createElement('pre'), button=document.createElement('button');block.className='queue-item';detail.className='queue-reason';title.textContent=item.invoice;summary.textContent='Processing details';reason.textContent=item.error+(item.source_problem?' '+item.source_problem:'');detail.append(summary,reason);content.append(title,detail);button.type='button';button.disabled=!item.available;button.textContent=item.draft_id?'Open draft':'Enter manually';button.onclick=async()=>{try{button.disabled=true;const result=await fetchJson('/api/manual-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:item.id})});await refreshDrafts(result.draft_id);await refreshFailed();}catch(e){$('progress').textContent=e.message;button.disabled=false;}};block.append(content,button);queue.append(block);}}
+// Check processing progress until the invoice is finished.
+async function pollJob(id){const job=await fetchJson('/api/job?id='+encodeURIComponent(id));$('progress').textContent=job.message;if(job.status==='running'){setTimeout(()=>pollJob(id).catch(async e=>{sessionStorage.removeItem('invoice_job');$('progress').textContent=e.message;$('process').disabled=false;await refreshFailed();}),3000);return;}sessionStorage.removeItem('invoice_job');$('process').disabled=false;if(job.status==='complete'){await refreshDrafts(job.draft_id);await refreshFailed();}else{$('manual-queue').open=true;await refreshFailed();}}
+// Read an uploaded file so it can be sent to the backend.
+function readFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',',2)[1]);reader.onerror=()=>reject(new Error('Could not read file'));reader.readAsDataURL(file);});}
+// Start processing the selected or uploaded invoice.
+$('process').addEventListener('click',async()=>{try{const file=$('upload').files[0],name=$('sample').value;if(!file&&!name)throw new Error('Choose an invoice first.');if(file&&file.size>20*1024*1024)throw new Error('File exceeds 20 MB.');$('process').disabled=true;$('progress').textContent='Starting…';const body=file?{filename:file.name,file_data:await readFile(file)}:{filename:name};const result=await fetchJson('/api/process',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});sessionStorage.setItem('invoice_job',result.job_id);await pollJob(result.job_id);}catch(e){$('progress').textContent=e.message;$('process').disabled=false;}});
+// Load another draft when the selection changes.
+$('selector').addEventListener('change',loadDraft);
+// Add a new blank invoice line.
+$('add-line').addEventListener('click',()=>{addLine();markDirty();});
+// Track edits and review confirmation in the form.
+$('fields').addEventListener('input',markDirty);$('lines').addEventListener('input',markDirty);$('notes').addEventListener('input',markDirty);$('confirmed').addEventListener('change',updateRegister);
+// Save a correction and select the newly saved draft.
+$('save').addEventListener('click',async()=>{ try{$('save').disabled=true;$('status').textContent='Saving…';const snapshot=readInvoice(), snapshotJson=JSON.stringify(snapshot);const result=await fetchJson('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:current,invoice:snapshot})}); displayIssues(result.issues);$('status').textContent='Saved: '+result.saved;const id=result.saved.replace(/^results\//,'');const draftList=await fetchJson('/api/drafts');const option=document.createElement('option');option.value=id;option.textContent=draftList.drafts.find(item=>item.id===id)?.label || 'Saved correction';$('selector').append(option);$('selector').value=id;current=id;const saved=await fetchJson('/api/draft?id='+encodeURIComponent(id));draftHash=saved.draft_sha256;dirty=JSON.stringify(readInvoice())!==snapshotJson;$('confirmed').checked=false;$('registration-status').textContent=dirty?'Fields changed while saving; save again.':'';updateRegister();}catch(e){$('status').textContent=e.message;}finally{$('save').disabled=false;} });
+// Send the confirmed saved draft for registration.
+$('register').addEventListener('click',async()=>{try{$('register').disabled=true;$('registration-status').textContent='Sending to accounting…';const result=await fetchJson('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:current,draft_sha256:draftHash,confirm_review:$('confirmed').checked})});$('registration-status').textContent='Registered: '+result.record.accounting_id;$('confirmed').checked=false;}catch(e){$('registration-status').textContent=e.message;$('confirmed').checked=false;}finally{updateRegister();}});
+// Load invoices, drafts, and any ongoing job when the page opens.
+(async()=>{try{const data=await fetchJson('/api/invoices');for(const name of data.invoices){const option=document.createElement('option');option.value=name;option.textContent=name;$('sample').append(option);}await refreshFailed();await refreshDrafts();const job=sessionStorage.getItem('invoice_job');if(job){$('process').disabled=true;try{await pollJob(job);}catch(e){sessionStorage.removeItem('invoice_job');$('process').disabled=false;$('progress').textContent=e.message;}}}catch(e){$('status').textContent=e.message;}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "draft": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_08/paddle-vlm-20261213T063402Z-1c6ee639/structured-20261213T094515Z-7432c55a/invoice.json",
+  "source_invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_08.jpg",
+  "review_required": true,
+  "api_registered": false,
+  "issues": [
+    {
+      "code": "SUPPLIER_CONFLICT",
+      "severity": "error",
+      "message": "Supplier name conflicts with registration number; master lists 東京フーズ株式会社 (P-1003). Review original before selecting a partner."
+    },
+    {
+      "code": "SOURCE_VALUES_REVIEW",
+      "severity": "review",
+      "message": "Line 1: verify quantity and unit price against the original; calculations cannot prove they were printed"
+    },
+    {
+      "code": "SOURCE_VALUES_REVIEW",
+      "severity": "review",
+      "message": "Line 2: verify quantity and unit price against the original; calculations cannot prove they were printed"
+    },
+    {
+      "code": "TAX_MISMATCH",
+      "severity": "error",
+      "message": "API-style tax is 8,936; draft tax is 680"
+    },
+    {
+      "code": "TOTAL_MISMATCH",
+      "severity": "error",
+      "message": "Draft subtotal plus tax does not equal its total"
+    },
+    {
+      "code": "HUMAN_REVIEW_REQUIRED",
+      "severity": "review",
+      "message": "Compare draft to original invoice, including any handwritten changes. Bank details cannot be registered via this API."
+    }
+  ]
+}

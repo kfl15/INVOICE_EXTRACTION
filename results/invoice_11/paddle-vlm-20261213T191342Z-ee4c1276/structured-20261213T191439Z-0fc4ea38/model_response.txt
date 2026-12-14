@@ -1,0 +1,63 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "SATO-260205",
+  "invoice_number": "SATO-260205",
+  "issue_date": "2020-02-05",
+  "due_date": "2020-03-31",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "清掃用品一式",
+      "quantity": 40,
+      "unit": "式",
+      "unit_price": 34500,
+      "amount": 34500
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "トイレットペーバー",
+      "quantity": 40,
+      "unit": "箱",
+      "unit_price": 1980,
+      "amount": 79200
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "小計",
+      "quantity": 0,
+      "unit": "枚",
+      "unit_price": 113700,
+      "amount": 113700
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "消費税",
+      "quantity": 0,
+      "unit": "枚",
+      "unit_price": 113700,
+      "amount": 113700
+    ,
+    "tax_rate_percent": 10
+    },
+    {
+      "description": "合計",
+      "quantity": 0,
+      "unit": "枚",
+      "unit_price": 125070,
+      "amount": 125070
+    ,
+    "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 113700,
+  "tax_amount": 11370,
+  "total_amount": 125070,
+  "notes": [
+    "The invoice is for a request for 125,070 yen, with a tax rate of 10%.",
+    "The tax amount is calculated on the subtotal of 113,700 yen.",
+    "The total amount is 125,070 yen, which includes the tax."
+  ]
+}

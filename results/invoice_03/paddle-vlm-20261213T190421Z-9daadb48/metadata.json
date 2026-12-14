@@ -1,0 +1,17 @@
+{
+  "invoice": "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/invoices/invoice_03.pdf",
+  "invoice_sha256": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+  "method": "page-text-vlm",
+  "model": "dhiltgen/qwen3-vl:2b-instruct-q4_K_M-ggml",
+  "status": "success",
+  "pages": [
+    {
+      "page": 1,
+      "text_method": "pdf-text"
+    }
+  ],
+  "note": "Unverified draft. All invoices require human review.",
+  "page_images": [
+    "/mnt/STUDY/2027/7_VENTURAS_ASSESMENT/results/invoice_03/paddle-vlm-20261213T190421Z-9daadb48/pages/page-1.png"
+  ]
+}

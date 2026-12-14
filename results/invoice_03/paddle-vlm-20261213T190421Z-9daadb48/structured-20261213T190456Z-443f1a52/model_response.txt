@@ -1,0 +1,50 @@
+{
+  "supplier_name": "株式会社サンプル商事",
+  "supplier_registration_number": "T3030003000303",
+  "invoice_number": "TF-2026-0115",
+  "issue_date": "2026-01-15",
+  "due_date": "2026-02-15",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "業務用コーヒー豆 1kg",
+      "quantity": 24,
+      "unit": "袋",
+      "unit_price": 2800,
+      "amount": 67200,
+      "tax_rate_percent": 8
+    },
+    {
+      "description": "紙コップ 100個入",
+      "quantity": 30,
+      "unit": "箱",
+      "unit_price": 1200,
+      "amount": 36000,
+      "tax_rate_percent": 10
+    },
+    {
+      "description": "ミネラルウォーター 2L",
+      "quantity": 48,
+      "unit": "本",
+      "unit_price": 180,
+      "amount": 8640,
+      "tax_rate_percent": 8
+    },
+    {
+      "description": "配送手数料",
+      "quantity": 1,
+      "unit": "式",
+      "unit_price": 10,
+      "amount": 3500,
+      "tax_rate_percent": 10
+    }
+  ],
+  "subtotal": 115340,
+  "tax_amount": 3950,
+  "total_amount": 125357,
+  "notes": [
+    "The tax amount for the 10% tax is 39,500 yen, which is the tax amount for the 10% tax.",
+    "The tax amount for the 8% tax is 75,840 yen, which is the tax amount for the 8% tax.",
+    "The total amount is 125,357 yen, which is the total amount."
+  ]
+}
